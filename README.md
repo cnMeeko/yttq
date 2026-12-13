@@ -50,7 +50,7 @@
 
 ## 下载安装
 
-到本仓库的 **Releases** 页下载最新的 `云图天气-x.y.z.apk`，传到手机安装即可（首次需允许「安装未知来源应用」）。
+到本仓库的 **Releases** 页下载最新的 `SkyWeather-x.y.z.apk`，传到手机安装即可（首次需允许「安装未知来源应用」）。
 
 覆盖安装会保留已添加的城市和卡片设置；如果桌面卡片排版有变化，删掉旧卡片重新拖一次即可。
 
@@ -92,7 +92,7 @@ gradlew.bat assembleRelease      # Windows
 - 打 `v*` 标签：自动构建并把 APK 发布到 Releases
 
 ```bash
-git tag v2.1.2 && git push origin v2.1.2
+git tag v2.1.3 && git push origin v2.1.3
 ```
 
 > 目前 release 包用的是 Android 调试证书签名，自用没问题；要上架应用商店请自行替换 keystore。
