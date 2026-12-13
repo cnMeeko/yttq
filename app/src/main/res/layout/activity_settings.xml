@@ -140,7 +140,7 @@
                 android:id="@+id/tv_version"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="云图天气 2.1.2"
+                android:text="云图天气 2.1.3"
                 android:textColor="@color/white"
                 android:textSize="15sp"
                 android:textStyle="bold" />
