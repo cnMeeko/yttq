@@ -56,5 +56,12 @@ public class SettingsActivity extends AppCompatActivity {
                 startActivity(new Intent(SettingsActivity.this, CardSettingsActivity.class));
             }
         });
+
+        findViewById(R.id.btn_check_update).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, UpdateActivity.class));
+            }
+        });
     }
 }

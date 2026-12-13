@@ -10,15 +10,24 @@ android {
         applicationId "com.skyweather"
         minSdk 24
         targetSdk 34
-        versionCode 22
-        versionName "2.1.3"
+        versionCode 23
+        versionName "2.2.0"
         resConfigs "zh"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../keystore/skyweather.jks")
+            storePassword "skyweather2026"
+            keyAlias "skyweather"
+            keyPassword "skyweather2026"
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
         }
     }
 
