@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">云图天气</string>
+    <string name="widget_hourly_name">云图天气 · 按时间</string>
+    <string name="widget_daily_name">云图天气 · 按日期</string>
+    <string name="widget_now_name">云图天气 · 小卡</string>
+    <string name="widget_hourly_desc">大时钟 + 逐小时（22时 / 23时 / 0时 …）天气与降水</string>
+    <string name="widget_daily_desc">时间/农历/日期 + 今天 / 明天 / 后天 的天气与温度区间（4×3）</string>
+    <string name="widget_now_desc">时间/农历/日期 + 明天后天的天气与图标（4×1）</string>
+    <string name="author_name">Meeko</string>
+    <string name="github_url">https://github.com/meeko</string>
+</resources>

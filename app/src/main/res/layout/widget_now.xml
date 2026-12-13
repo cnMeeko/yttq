@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_widget"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="12dp"
+    android:paddingTop="6dp"
+    android:paddingRight="10dp"
+    android:paddingBottom="6dp">
+
+    <!-- 左：时间 / 农历 / 日期 -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextClock
+            android:id="@+id/w_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-light"
+            android:format12Hour="HH:mm"
+            android:format24Hour="HH:mm"
+            android:includeFontPadding="false"
+            android:textColor="#FFFFFFFF"
+            android:textSize="21dp" />
+
+        <TextView
+            android:id="@+id/w_lunar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:alpha="0.85"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="冬月初四"
+            android:textColor="#FFFFFFFF"
+            android:textSize="8dp" />
+
+        <TextView
+            android:id="@+id/w_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.65"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="12/12 周六"
+            android:textColor="#FFFFFFFF"
+            android:textSize="8dp" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_weight="1" />
+
+    <!-- 中：未来 1 / 2 / 3 小时 -->
+    <LinearLayout
+        android:id="@+id/w_hours_now"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_weight="1" />
+
+    <!-- 右：明天 -->
+    <LinearLayout
+        android:id="@+id/w_d1_box"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/w_d1_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="明天"
+            android:textColor="#D9FFFFFF"
+            android:textSize="8dp" />
+
+        <ImageView
+            android:id="@+id/w_d1_icon"
+            android:layout_width="17dp"
+            android:layout_height="17dp"
+            android:layout_marginTop="1dp"
+            android:src="@drawable/ic_sun_cloud" />
+
+        <TextView
+            android:id="@+id/w_d1_temp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="15°/23°"
+            android:textColor="#FFFFFFFF"
+            android:textSize="8dp" />
+    </LinearLayout>
+
+    <!-- 右：后天 -->
+    <LinearLayout
+        android:id="@+id/w_d2_box"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/w_d2_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="后天"
+            android:textColor="#D9FFFFFF"
+            android:textSize="8dp" />
+
+        <ImageView
+            android:id="@+id/w_d2_icon"
+            android:layout_width="17dp"
+            android:layout_height="17dp"
+            android:layout_marginTop="1dp"
+            android:src="@drawable/ic_sun_cloud" />
+
+        <TextView
+            android:id="@+id/w_d2_temp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="14°/19°"
+            android:textColor="#FFFFFFFF"
+            android:textSize="8dp" />
+    </LinearLayout>
+</LinearLayout>
