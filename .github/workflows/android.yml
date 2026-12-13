@@ -23,8 +23,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Prepare Gradle
+        run: |
+          chmod +x gradlew
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          ls "$ANDROID_HOME/platforms" || true
 
       - name: Cache Gradle
         uses: actions/cache@v4
@@ -46,8 +49,8 @@ jobs:
           VERSION=$(grep -oP 'versionName\s+"\K[^"]+' app/build.gradle)
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           mkdir -p out
-          cp app/build/outputs/apk/release/app-release.apk "out/云图天气-$VERSION.apk"
-          cp app/build/outputs/apk/debug/app-debug.apk "out/云图天气-$VERSION-调试版.apk"
+          cp app/build/outputs/apk/release/app-release.apk "out/SkyWeather-$VERSION.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "out/SkyWeather-$VERSION-debug.apk"
           ls -l out
 
       - name: Upload artifact
@@ -60,13 +63,5 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: 云图天气 ${{ env.VERSION }}
           files: out/*.apk
           generate_release_notes: true
-          body: |
-            云图天气 ${{ env.VERSION }} 安装包
-
-            - `云图天气-${{ env.VERSION }}.apk`：正式版，直接安装
-            - `云图天气-${{ env.VERSION }}-调试版.apk`：带调试信息的版本，排查问题用
-
-            Android 7.0（API 24）及以上，安装时允许「安装未知来源应用」。
