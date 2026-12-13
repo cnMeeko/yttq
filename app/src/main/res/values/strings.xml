@@ -8,5 +8,5 @@
     <string name="widget_daily_desc">时间/农历/日期 + 今天 / 明天 / 后天 的天气与温度区间（4×3）</string>
     <string name="widget_now_desc">时间/农历/日期 + 明天后天的天气与图标（4×1）</string>
     <string name="author_name">Meeko</string>
-    <string name="github_url">https://github.com/meeko</string>
+    <string name="github_url">https://github.com/cnMeeko/yttq</string>
 </resources>
