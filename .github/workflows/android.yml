@@ -29,6 +29,14 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           ls "$ANDROID_HOME/platforms" || true
 
+      - name: Check signing keystore
+        run: |
+          if [ ! -f keystore/skyweather.jks ]; then
+            echo "::error::keystore/skyweather.jks 缺失，这样打出来的包签名不一致，OTA 会装不上"
+            exit 1
+          fi
+          keytool -list -v -keystore keystore/skyweather.jks -storepass skyweather2026 -alias skyweather | grep -E "SHA256|Alias"
+
       - name: Cache Gradle
         uses: actions/cache@v4
         with:
@@ -51,6 +59,7 @@ jobs:
           mkdir -p out
           cp app/build/outputs/apk/release/app-release.apk "out/SkyWeather-$VERSION.apk"
           cp app/build/outputs/apk/debug/app-debug.apk "out/SkyWeather-$VERSION-debug.apk"
+          "$ANDROID_HOME/build-tools"/34.0.0/apksigner verify --print-certs "out/SkyWeather-$VERSION.apk" | grep SHA-256 || true
           ls -l out
 
       - name: Upload artifact
